@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Szakmai Portfólió | Benkó Balázs János</title>
+<style>
+       :root {
+           --bg: #0d0d12;
+           --surface: #16161f;
+           --text: #ffffff;
+           --text-secondary: #a0a0ab;
+           --accent: #ffb7c5;
+           --border: #27272a;
+           --nav-height: 70px;
+       }
+       body {
+           font-family: 'Segoe UI', system-ui, sans-serif;
+           background-color: var(--bg);
+           color: var(--text);
+           margin: 0;
+           padding-top: var(--nav-height);
+           display: flex;
+           flex-direction: column;
+           align-items: center;
+       }
+       nav {
+           position: fixed;
+           top: 0;
+           left: 0;
+           width: 100%;
+           height: var(--nav-height);
+           background: rgba(22, 22, 31, 0.95);
+           backdrop-filter: blur(10px);
+           border-bottom: 1px solid var(--border);
+           display: grid;
+           grid-template-columns: 1fr auto 1fr;
+           align-items: center;
+           padding: 0 40px;
+           box-sizing: border-box;
+           z-index: 1000;
+       }
+       .nav-left { display: flex; align-items: center; }
+       .logo { height: 50px; width: auto; border-radius: 5px; }
+       .nav-center { font-weight: 600; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; font-size: 1.1rem; }
+       .container {
+           max-width: 1200px;
+           width: 95%;
+           margin: 50px 0;
+       }
+       .cv-header {
+           background: var(--surface);
+           border: 1px solid var(--border);
+           border-radius: 24px;
+           padding: 40px;
+           margin-bottom: 40px;
+           display: flex;
+           gap: 40px;
+           align-items: center;
+       }
+       .profile-img {
+           width: 200px;
+           height: 250px;
+           border-radius: 20px;
+           object-fit: cover;
+           border: 3px solid var(--accent);
+           flex-shrink: 0;
+       }
+       .cv-content {
+           flex: 1;
+           display: grid;
+           grid-template-columns: 1.5fr 1fr;
+           gap: 30px;
+       }
+       .cv-left h1 { color: var(--accent); font-size: 2.5rem; margin: 5px 0; }
+       .role { color: var(--text-secondary); text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; }
+       .cv-right {
+           border-left: 1px solid var(--border);
+           padding-left: 30px;
+           display: flex;
+           flex-direction: column;
+           justify-content: center;
+       }
+       .cv-right h3 { color: var(--text); font-size: 1.1rem; margin-bottom: 15px; margin-top: 0; }
+       .info-row { margin-bottom: 12px; font-size: 0.95rem; }
+       .info-row strong { color: var(--accent); width: 100px; display: inline-block; }
+       .grid-container {
+           display: grid;
+           grid-template-columns: repeat(3, 1fr);
+           gap: 20px;
+       }
+       .card {
+           background: var(--surface);
+           border: 1px solid var(--border);
+           border-radius: 20px;
+           padding: 25px;
+           transition: 0.3s;
+       }
+       .card h3 { color: var(--accent); text-align: center; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+       .file-list { display: flex; flex-direction: column; gap: 8px; }
+       .file-item {
+           background: rgba(255, 255, 255, 0.02);
+           padding: 15px;
+           border-radius: 12px;
+           font-size: 0.9rem;
+           color: var(--text-secondary);
+           cursor: pointer;
+           border: 1px solid transparent;
+           transition: 0.2s;
+       }
+       .file-item:hover {
+           background: rgba(255, 183, 197, 0.1);
+           border-color: var(--accent);
+           color: var(--text);
+       }
+       #pdfModal {
+           display: none;
+           position: fixed;
+           top: 0;
+           left: 0;
+           width: 100%;
+           height: 100%;
+           background: rgba(0, 0, 0, 0.9);
+           z-index: 2000;
+           justify-content: center;
+           align-items: center;
+           flex-direction: column;
+       }
+       .modal-content {
+           width: 90%;
+           height: 85%;
+           background: #fff;
+           border-radius: 15px;
+           overflow: hidden;
+       }
+       iframe { width: 100%; height: 100%; border: none; }
+       .close-btn {
+           margin-bottom: 15px;
+           padding: 12px 30px;
+           background: var(--accent);
+           color: #000;
+           border: none;
+           border-radius: 8px;
+           cursor: pointer;
+           font-weight: bold;
+           text-transform: uppercase;
+       }
+       @media (max-width: 1000px) {
+           .cv-header { flex-direction: column; text-align: center; padding: 30px; }
+           .cv-content { grid-template-columns: 1fr; }
+           .cv-right { border-left: none; border-top: 1px solid var(--border); padding-top: 25px; padding-left: 0; }
+           .grid-container { grid-template-columns: 1fr; }
+       }
+</style>
+</head>
+<body>
+<nav>
+<div class="nav-left">
+<img src="logo.jpg" alt="Bánki Logo" class="logo">
+</div>
+<div class="nav-center">Szakmai Portfólió</div>
+<div class="nav-right"></div>
+</nav>
+<div class="container">
+<div class="cv-header">
+<img src="profilkep.jpg" alt="Benkó Balázs János" class="profile-img">
+<div class="cv-content">
+<div class="cv-left">
+<span class="role">Műszaki Szakember</span>
+<h1>Benkó Balázs János</h1>
+<p style="color: var(--text-secondary); line-height: 1.6; margin-top: 15px;">
+                       A szakmai portfólióm célja, hogy bemutassa az elektronika, a programozás és az automatizálás területén szerzett elméleti és gyakorlati ismereteimet. Elkötelezett vagyok a modern technológiai megoldások iránt.
+</p>
+</div>
+<div class="cv-right">
+<h3>Elérhetőségek</h3>
+<div class="info-row"><strong>Email</strong> balazsbenko06@gmail.com</div>
+<div class="info-row"><strong>Telefon</strong> +36 30 565 9643</div>
+<div class="info-row"><strong>Iskola</strong> DUE Bánki Donát Technikum</div>
+<div class="info-row"><strong>Hely</strong> Dunaújváros</div>
+</div>
+</div>
+</div>
+<div class="grid-container">
+<div class="card">
+<h3>11. Évfolyam</h3>
+<div class="file-list">
+<div class="file-item" onclick="openPDF('elektronika.pdf')">Elektronika</div>
+<div class="file-item" onclick="openPDF('mikrovezerlo.pdf')">Mikrovezerlo programozas</div>
+<div class="file-item" onclick="openPDF('prog_alap.pdf')">Programozas alapjai</div>
+<div class="file-item" onclick="openPDF('dig_aramkor.pdf')">Digitalis aramkorok</div>
+</div>
+</div>
+<div class="card">
+<h3>12. Évfolyam</h3>
+<div class="file-list">
+<div class="file-item" onclick="openPDF('adatbazis.pdf')">Adatbaziskezeles alapjai</div>
+<div class="file-item" onclick="openPDF('halozat.pdf')">Halozatkezeles</div>
+<div class="file-item" onclick="openPDF('plc.pdf')">PLC programozas</div>
+<div class="file-item" onclick="openPDF('szimulacio.pdf')">Szamitogepes szimulacio</div>
+</div>
+</div>
+<div class="card">
+<h3>13. Évfolyam</h3>
+<div class="file-list">
+<div class="file-item" onclick="openPDF('nyelv.pdf')">Munkavallaloi idegen nyelven</div>
+<div class="file-item" onclick="openPDF('iot.pdf')">IoT</div>
+<div class="file-item" onclick="openPDF('prog_fejl.pdf')">Programfejlesztes</div>
+<div class="file-item" onclick="openPDF('robot.pdf')">Robottechnika CAD/CAM</div>
+</div>
+</div>
+</div>
+</div>
+<div id="pdfModal">
+<button class="close-btn" onclick="closePDF()">Bezárás</button>
+<div class="modal-content">
+<iframe id="pdfFrame" src=""></iframe>
+</div>
+</div>
+<script>
+       function openPDF(fileName) {
+           const modal = document.getElementById('pdfModal');
+           const frame = document.getElementById('pdfFrame');
+           frame.src = fileName;
+           modal.style.display = 'flex';
+       }
+       function closePDF() {
+           const modal = document.getElementById('pdfModal');
+           const frame = document.getElementById('pdfFrame');
+           modal.style.display = 'none';
+           frame.src = "";
+       }
+       window.onclick = function(event) {
+           const modal = document.getElementById('pdfModal');
+           if (event.target == modal) closePDF();
+       }
+</script>
+</body>
+</html>
